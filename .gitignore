@@ -1,0 +1,8 @@
+.gradle/
+build/
+.intellijPlatform/
+.idea/
+*.iml
+webview/node_modules/
+webview/dist/
+.DS_Store

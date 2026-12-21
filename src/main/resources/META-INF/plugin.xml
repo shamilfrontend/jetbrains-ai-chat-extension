@@ -1,0 +1,53 @@
+<idea-plugin>
+    <id>ru.transitcard.ai.jetbrains</id>
+    <name>AI Chat</name>
+    <vendor>TransitCard</vendor>
+
+    <description><![CDATA[
+        Cursor-подобный AI-агент с несколькими LLM-провайдерами: DeepSeek, Kimi, OpenRouter,
+        Ollama, vLLM, LM Studio, LiteLLM, OpenAI Compatible и TransitCard LLM.
+        Чат со стримингом, работа с файлами и терминалом через встроенный IDE MCP Server,
+        внешние MCP-серверы, подтверждения изменений с diff.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.jcef</depends>
+    <!-- URL MCP-сервера своей IDE берётся из этого плагина; без него работает скан портов. -->
+    <depends optional="true">com.intellij.mcpServer</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow
+                id="TransitCard AI"
+                anchor="right"
+                secondary="false"
+                factoryClass="ru.transitcard.ai.ui.ChatToolWindowFactory"
+                icon="/icons/toolWindowAiChat.svg"
+                canCloseContents="false"/>
+
+        <applicationConfigurable
+                instance="ru.transitcard.ai.settings.SettingsConfigurable"
+                id="ru.transitcard.ai.settings"
+                displayName="AI Chat"
+                parentId="tools"/>
+
+        <applicationService serviceImplementation="ru.transitcard.ai.settings.SettingsState"/>
+        <projectService serviceImplementation="ru.transitcard.ai.agent.PluginProjectScope"/>
+        <notificationGroup id="TransitCard AI" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action
+                id="TransitCard.CopyAsPrompt"
+                class="ru.transitcard.ai.ui.CopyAsPromptAction"
+                text="Copy as Prompt">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+        <action
+                id="TransitCard.EditWithAi"
+                class="ru.transitcard.ai.ui.EditWithAiAction"
+                text="Edit with AI">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="shift meta I"/>
+        </action>
+    </actions>
+</idea-plugin>
