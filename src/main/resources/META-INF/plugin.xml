@@ -20,31 +20,31 @@
                 id="AI Chat"
                 anchor="right"
                 secondary="false"
-                factoryClass="ru.transitcard.ai.ui.ChatToolWindowFactory"
+                factoryClass="ru.transitcard.aichat.ui.ChatToolWindowFactory"
                 icon="/icons/toolWindowAiChat.svg"
                 canCloseContents="false"/>
 
         <applicationConfigurable
-                instance="ru.transitcard.ai.settings.SettingsConfigurable"
+                instance="ru.transitcard.aichat.settings.SettingsConfigurable"
                 id="ru.transitcard.aichat.settings"
                 displayName="AI Chat"
                 parentId="tools"/>
 
-        <applicationService serviceImplementation="ru.transitcard.ai.settings.SettingsState"/>
-        <projectService serviceImplementation="ru.transitcard.ai.agent.PluginProjectScope"/>
+        <applicationService serviceImplementation="ru.transitcard.aichat.settings.SettingsState"/>
+        <projectService serviceImplementation="ru.transitcard.aichat.agent.PluginProjectScope"/>
         <notificationGroup id="AI Chat" displayType="BALLOON"/>
     </extensions>
 
     <actions>
         <action
                 id="AiChat.CopyAsPrompt"
-                class="ru.transitcard.ai.ui.CopyAsPromptAction"
+                class="ru.transitcard.aichat.ui.CopyAsPromptAction"
                 text="Copy as Prompt">
             <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
         </action>
         <action
                 id="AiChat.EditWithAi"
-                class="ru.transitcard.ai.ui.EditWithAiAction"
+                class="ru.transitcard.aichat.ui.EditWithAiAction"
                 text="Edit with AI">
             <add-to-group group-id="EditorPopupMenu" anchor="first"/>
             <keyboard-shortcut keymap="$default" first-keystroke="shift meta I"/>
