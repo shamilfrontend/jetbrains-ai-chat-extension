@@ -10,6 +10,7 @@ import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.diagnostic.Logger
 import com.intellij.openapi.application.ModalityState
 import com.intellij.openapi.application.PathManager
+import ru.transitcard.ai.PluginPaths
 import com.intellij.openapi.application.TransactionGuard
 import com.intellij.openapi.command.WriteCommandAction
 import com.intellij.openapi.fileChooser.FileChooserDescriptor
@@ -126,7 +127,7 @@ class ChatController(
 
     private val checkpointStore: CheckpointStore by lazy {
         val key = sha1(projectStorageId).take(24)
-        val root = File(PathManager.getSystemPath(), "transitcard-ai/checkpoints/$key")
+        val root = File(PathManager.getSystemPath(), "${PluginPaths.CHECKPOINTS_DIR}/$key")
         CheckpointStore(
             rootDir = root,
             projectBasePath = project.basePath,

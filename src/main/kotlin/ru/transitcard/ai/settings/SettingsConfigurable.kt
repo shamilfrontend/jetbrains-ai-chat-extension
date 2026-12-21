@@ -12,6 +12,7 @@ import com.intellij.ui.components.JBTextArea
 import com.intellij.ui.components.JBTextField
 import com.intellij.ui.dsl.builder.*
 import com.intellij.util.ui.UIUtil
+import ru.transitcard.ai.PluginPaths
 import ru.transitcard.ai.agent.MemoryRepository
 import ru.transitcard.ai.agent.MemoryStore
 import ru.transitcard.ai.mcp.PermissionPolicy
@@ -257,7 +258,7 @@ class SettingsConfigurable : Configurable {
         }
         providerPanel.apply()?.let { throw it }
         state.mcpServerUrl = mcpServerUrlField.text.trim()
-        state.projectMcpConfigPath = mcpConfigPathField.text.trim().ifBlank { ".transitcard/mcp.json" }
+        state.projectMcpConfigPath = mcpConfigPathField.text.trim().ifBlank { PluginPaths.PROJECT_MCP_CONFIG }
         state.maxRunTokens = maxRunTokensField.text.trim().toIntOrNull()?.coerceIn(0, 100_000_000) ?: 0
         state.maxOutputTokens = maxOutputTokensField.text.trim().toIntOrNull()?.coerceIn(256, 131_072) ?: 8192
         state.contextWindowTokens = contextWindowTokensField.text.trim().toIntOrNull()?.coerceIn(1_000, 2_000_000) ?: 128_000

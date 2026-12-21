@@ -7,7 +7,7 @@ import org.junit.Test
 class McpSettingsSnapshotTest {
     private val base = McpSettingsSnapshot(
         mcpServerUrl = "http://127.0.0.1:64542/stream",
-        projectMcpConfigPath = ".transitcard/mcp.json",
+        projectMcpConfigPath = ".aichat/mcp.json",
         jiraToken = "jira",
         confluenceToken = "confluence",
     )

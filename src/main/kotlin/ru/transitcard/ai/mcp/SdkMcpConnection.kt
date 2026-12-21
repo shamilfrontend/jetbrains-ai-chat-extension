@@ -120,7 +120,7 @@ class SdkMcpConnection private constructor(
                     StdioClientTransport.StderrSeverity.INFO
                 },
             )
-            val client = Client(Implementation(name = "transitcard-ai", version = "0.1.0"))
+            val client = Client(Implementation(name = "ai-chat", version = "0.1.0"))
             registerToolsListChanged(client, onToolsChanged)
             try {
                 client.connect(transport)
@@ -177,7 +177,7 @@ class SdkMcpConnection private constructor(
                     headers.forEach { (name, value) -> header(name, value) }
                 },
             )
-            val client = Client(Implementation(name = "transitcard-ai", version = "0.1.0"))
+            val client = Client(Implementation(name = "ai-chat", version = "0.1.0"))
             registerToolsListChanged(client, onToolsChanged)
             try {
                 client.connect(transport)

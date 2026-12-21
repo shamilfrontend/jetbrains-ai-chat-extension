@@ -94,14 +94,6 @@ object ModelKeys {
     }
 
     fun providerOr(key: String, fallback: String): String = providerIdOf(key) ?: fallback
-
-    /** Ключ для записи в настройки: уже составной оставляем, старый сырой получает указанного провайдера. */
-    fun migrateKey(key: String, legacyProviderId: String): String {
-        val trimmed = key.trim()
-        if (trimmed.isEmpty()) return ""
-        if (ProviderRegistry.isKnown(trimmed)) return trimmed
-        return if (isComposite(trimmed)) trimmed else composite(legacyProviderId, trimmed)
-    }
 }
 
 /** Сборка подключения и проверка готовности провайдера. */

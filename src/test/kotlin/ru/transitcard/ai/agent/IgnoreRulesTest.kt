@@ -63,13 +63,21 @@ class IgnoreRulesTest {
     }
 
     @Test
-    fun `transitcardignore is supported and directory-only pattern does not match files`() {
+    fun `aichatignore is supported and directory-only pattern does not match files`() {
         val root = tempProject()
-        write(root, ".transitcardignore", "tmp/\ncache\n")
+        write(root, ".aichatignore", "tmp/\ncache\n")
         assertTrue(IgnoreRules.isIgnored(root.absolutePath, "tmp/a.txt"))
         assertTrue(IgnoreRules.isIgnored(root.absolutePath, "cache/a.txt"))
         assertFalse(IgnoreRules.isIgnored(root.absolutePath, "src/tmp"))
         assertTrue(IgnoreRules.discover(root.absolutePath).isNotEmpty())
+    }
+
+    @Test
+    fun `transitcardignore is no longer read`() {
+        val root = tempProject()
+        write(root, ".transitcardignore", "tmp/\n")
+        assertFalse(IgnoreRules.isIgnored(root.absolutePath, "tmp/a.txt"))
+        assertTrue(IgnoreRules.discover(root.absolutePath).isEmpty())
     }
 
     @Test

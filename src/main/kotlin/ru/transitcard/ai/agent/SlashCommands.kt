@@ -1,5 +1,6 @@
 package ru.transitcard.ai.agent
 
+import ru.transitcard.ai.PluginPaths
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
@@ -13,14 +14,14 @@ data class SlashCommand(
 
 /**
  * Slash-команды: встроенные (/commit, /pr, /issue, /verify) и проектные Markdown-файлы
- * из `.cursor/commands`, `.claude/commands`, `.transitcard/commands`.
+ * из `.cursor/commands`, `.claude/commands`, `.aichat/commands`.
  */
 object SlashCommands {
     private const val CACHE_TTL_MS = 3_000L
     private const val MAX_COMMANDS = 100
     private const val MAX_TEMPLATE_CHARS = 20_000
     private const val MAX_DEPTH = 4
-    private val commandRoots = listOf(".cursor/commands", ".claude/commands", ".transitcard/commands")
+    private val commandRoots = listOf(".cursor/commands", ".claude/commands", PluginPaths.COMMANDS_DIR)
     private val frontmatterRegex = Regex("""^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$""")
     private val slashTokenRegex = Regex("""(?:^|\s)/([A-Za-z0-9][A-Za-z0-9_-]*)""")
     private val invocationRegex = Regex("""^/([A-Za-z0-9][A-Za-z0-9_-]*)(?:\s+([\s\S]*))?$""")

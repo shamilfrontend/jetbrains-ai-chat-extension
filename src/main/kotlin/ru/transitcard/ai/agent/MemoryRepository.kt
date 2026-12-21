@@ -1,13 +1,14 @@
 package ru.transitcard.ai.agent
 
 import com.intellij.openapi.application.PathManager
+import ru.transitcard.ai.PluginPaths
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.security.MessageDigest
 
 /**
  * Хранение памяти агента вне репозитория:
- * PathManager.getSystemPath()/transitcard-ai/memory/{user.json, workspace/<sha>.json}.
+ * PathManager.getSystemPath()/ai-chat/memory/{user.json, workspace/<sha>.json}.
  */
 class MemoryRepository(private val projectBasePath: String?) {
     private val json = Json {
@@ -18,7 +19,7 @@ class MemoryRepository(private val projectBasePath: String?) {
     }
     private val lock = Any()
 
-    private val root: File get() = File(PathManager.getSystemPath(), "transitcard-ai/memory")
+    private val root: File get() = File(PathManager.getSystemPath(), PluginPaths.MEMORY_DIR)
     private val userFile: File get() = File(root, "user.json")
     private val workspaceFile: File
         get() {

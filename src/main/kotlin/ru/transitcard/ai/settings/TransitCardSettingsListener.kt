@@ -10,6 +10,6 @@ fun interface TransitCardSettingsListener {
     companion object {
         @Topic.AppLevel
         val TOPIC: Topic<TransitCardSettingsListener> =
-            Topic.create("TransitCard AI settings changed", TransitCardSettingsListener::class.java)
+            Topic.create("AI Chat settings changed", TransitCardSettingsListener::class.java)
     }
 }

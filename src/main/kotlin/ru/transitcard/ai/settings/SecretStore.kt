@@ -15,8 +15,6 @@ data class Secrets(
     val confluenceToken: String = "",
     /** API-ключи провайдеров: id провайдера -> ключ. */
     val apiKeys: Map<String, String> = emptyMap(),
-    /** Старое поле с единственным ключом TransitCard; при чтении переносится в apiKeys["transitcard"]. */
-    val apiKey: String = "",
 ) {
     fun normalized(): Secrets {
         val keys = LinkedHashMap<String, String>()
@@ -25,32 +23,26 @@ data class Secrets(
             val key = rawKey.trim()
             if (providerId.isNotEmpty() && key.isNotEmpty()) keys[providerId] = key
         }
-        val legacy = apiKey.trim()
-        if (legacy.isNotEmpty() && keys[ru.transitcard.ai.llm.ProviderRegistry.TRANSITCARD_ID].isNullOrBlank()) {
-            keys[ru.transitcard.ai.llm.ProviderRegistry.TRANSITCARD_ID] = legacy
-        }
         return Secrets(
             jiraToken = jiraToken.trim(),
             confluenceToken = confluenceToken.trim(),
             apiKeys = keys,
-            apiKey = "",
         )
     }
 
     fun isNotEmpty(): Boolean =
-        apiKey.isNotBlank() || apiKeys.values.any { it.isNotBlank() } ||
+        apiKeys.values.any { it.isNotBlank() } ||
             jiraToken.isNotBlank() || confluenceToken.isNotBlank()
 }
 
 /**
- * Имена записей в PasswordSafe намеренно не совпадают со старыми ("TransitCard AI",
- * "TransitCard AI Jira Token", "TransitCard AI Confluence Token"): их когда-то создал
- * другой IDE (WebStorm), и в их ACL нет текущего приложения, поэтому macOS просила пароль
- * при каждом запуске. Новую запись создаёт сам IDE — с продуктом в имени, чтобы разные
- * IDE не делили один item и не мешали друг другу в ACL связки ключей.
+ * Имена записей в PasswordSafe намеренно не совпадают с записями TransitCard AI
+ * ("TransitCard AI", "TransitCard AI Jira Token", "TransitCard AI Confluence Token",
+ * "TransitCard AI v2 ..."): плагины независимы, и каждый IDE-продукт хранит секреты
+ * в собственной записи, чтобы не делить один item и не мешать друг другу в ACL связки ключей.
  */
 internal const val SECRET_ENTRY_REVISION = 2
-internal const val SECRET_ENTRY_BASE = "TransitCard AI"
+internal const val SECRET_ENTRY_BASE = "AI Chat"
 internal const val SECRET_USERNAME = "transitcard"
 
 internal fun secretEntryName(productCode: String?): String {

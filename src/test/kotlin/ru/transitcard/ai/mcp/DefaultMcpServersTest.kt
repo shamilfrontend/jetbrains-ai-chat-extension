@@ -91,7 +91,7 @@ class DefaultMcpServersTest {
     @Test
     fun `loadConfigs includes default and project override`() {
         val projectDir = temp.newFolder("project")
-        val mcpDir = File(projectDir, ".transitcard").also { it.mkdirs() }
+        val mcpDir = File(projectDir, ".aichat").also { it.mkdirs() }
         File(mcpDir, "mcp.json").writeText(
             """
             {
@@ -112,7 +112,7 @@ class DefaultMcpServersTest {
 
         val manager = ExternalMcpManager(
             projectBasePath = projectDir.absolutePath,
-            projectConfigPath = ".transitcard/mcp.json",
+            projectConfigPath = ".aichat/mcp.json",
             jiraTokenProvider = { "token" },
             confluenceTokenProvider = { "" },
         )
@@ -126,7 +126,7 @@ class DefaultMcpServersTest {
     fun `loadConfigs returns only default when no files`() {
         val manager = ExternalMcpManager(
             projectBasePath = temp.newFolder("empty").absolutePath,
-            projectConfigPath = ".transitcard/mcp.json",
+            projectConfigPath = ".aichat/mcp.json",
             jiraTokenProvider = { "j" },
             confluenceTokenProvider = { "c" },
         )

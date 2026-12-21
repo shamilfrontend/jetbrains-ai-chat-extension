@@ -7,7 +7,7 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
-group = "ru.transitcard.ai"
+group = "ru.transitcard.aichat"
 
 // Версия плагина берётся из ближайшего git-тега вида vX.Y.Z (например, v0.1.11 -> 0.1.11).
 // Тег создаётся вручную перед сборкой: git tag v0.1.11

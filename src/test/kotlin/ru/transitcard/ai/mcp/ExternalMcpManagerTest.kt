@@ -21,7 +21,7 @@ class ExternalMcpManagerTest {
     fun `parses mcpServers and vscode servers formats with cwd and env substitution`() {
         val manager = ExternalMcpManager(
             projectBasePath = "/project",
-            projectConfigPath = ".transitcard/mcp.json",
+            projectConfigPath = ".aichat/mcp.json",
             envProvider = { mapOf("CORP_TOKEN" to "secret-token") },
         )
         val cursorStyle = manager.parseConfigContent(
@@ -72,7 +72,7 @@ class ExternalMcpManagerTest {
         val root = tempDir()
         write(
             root,
-            ".transitcard/mcp.json",
+            ".aichat/mcp.json",
             """{"mcpServers": {"shared": {"command": "configured"}, "onlyConfigured": {"command": "c1"}}}""",
         )
         write(
@@ -88,7 +88,7 @@ class ExternalMcpManagerTest {
 
         val untrusted = ExternalMcpManager(
             projectBasePath = root.absolutePath,
-            projectConfigPath = ".transitcard/mcp.json",
+            projectConfigPath = ".aichat/mcp.json",
             loadProjectMcpConfigs = false,
         )
         val namesOff = untrusted.loadConfigs().map { it.name }.toSet()
@@ -97,7 +97,7 @@ class ExternalMcpManagerTest {
 
         val trusted = ExternalMcpManager(
             projectBasePath = root.absolutePath,
-            projectConfigPath = ".transitcard/mcp.json",
+            projectConfigPath = ".aichat/mcp.json",
             loadProjectMcpConfigs = true,
         )
         val configs = trusted.loadConfigs().associateBy { it.name }

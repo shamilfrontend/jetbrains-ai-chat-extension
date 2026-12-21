@@ -32,7 +32,8 @@ class ProjectRulesTest {
             ".cursor/rules/style.mdc",
             "---\ndescription: Style rules\nglobs: [\"**/*.ts\"]\nalwaysApply: false\n---\nUse strict TypeScript",
         )
-        write(root, ".transitcard/rules/always.md", "Always apply transitcard rule")
+        write(root, ".aichat/rules/always.md", "Always apply aichat rule")
+        write(root, ".transitcard/rules/legacy.md", "Old transitcard rule")
         write(root, "node_modules/pkg/AGENTS.md", "Should be skipped")
 
         val rules = ProjectRules.discover(root.absolutePath)
@@ -43,7 +44,8 @@ class ProjectRulesTest {
         assertTrue(".rules" in paths)
         assertTrue("packages/app/AGENTS.md" in paths)
         assertTrue(".cursor/rules/style.mdc" in paths)
-        assertTrue(".transitcard/rules/always.md" in paths)
+        assertTrue(".aichat/rules/always.md" in paths)
+        assertFalse(".transitcard/rules/legacy.md" in paths)
         assertFalse(paths.any { it.contains("node_modules") })
 
         val nested = rules.first { it.relativePath == "packages/app/AGENTS.md" }

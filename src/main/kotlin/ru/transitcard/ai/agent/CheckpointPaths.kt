@@ -30,7 +30,7 @@ object CheckpointPaths {
     fun isIgnored(relativePath: String): Boolean {
         val normalized = relativePath.replace('\\', '/').trimStart('/')
         if (normalized == PlanTools.PLANS_DIR || normalized.startsWith(PlanTools.PLANS_DIR + "/")) return true
-        // Абсолютный путь внутри проекта: /.../.transitcard/plans/...
+        // Абсолютный путь внутри проекта: /.../.aichat/plans/...
         val plansSegment = "/" + PlanTools.PLANS_DIR + "/"
         return normalized.contains(plansSegment) || normalized.endsWith("/" + PlanTools.PLANS_DIR)
     }

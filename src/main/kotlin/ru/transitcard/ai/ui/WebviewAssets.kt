@@ -8,7 +8,7 @@ import java.util.UUID
 
 object WebviewAssets {
     const val PROTOCOL = "http"
-    private const val AUTHORITY_PREFIX = "transitcard-ai"
+    private const val AUTHORITY_PREFIX = "ai-chat"
 
     /**
      * Уникальный для проекта authority: origin webview разных проектов не совпадает,

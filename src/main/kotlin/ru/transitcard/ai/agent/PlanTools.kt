@@ -10,6 +10,7 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
+import ru.transitcard.ai.PluginPaths
 import ru.transitcard.ai.mcp.ChatMode
 import ru.transitcard.ai.mcp.McpCallResult
 import ru.transitcard.ai.mcp.McpTool
@@ -32,7 +33,7 @@ object PlanTools {
     const val SERVER_LABEL = "TransitCard"
     const val CREATE_PLAN = "create_plan"
     const val UPDATE_PLAN = "update_plan"
-    const val PLANS_DIR = ".transitcard/plans"
+    const val PLANS_DIR = PluginPaths.PLANS_DIR
 
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 

@@ -62,7 +62,7 @@ class SlashCommandsTest {
     }
 
     @Test
-    fun `discovers project commands and transitcard overrides claude`() {
+    fun `discovers project commands and aichat overrides claude`() {
         val root = tempProject()
         write(
             root,
@@ -76,8 +76,8 @@ class SlashCommandsTest {
         )
         write(
             root,
-            ".transitcard/commands/review.md",
-            "---\ndescription: Review from transitcard\n---\nTransitcard review body",
+            ".aichat/commands/review.md",
+            "---\ndescription: Review from aichat\n---\nAichat review body",
         )
         write(root, ".claude/commands/nested/deep.md", "Nested command body")
         write(root, ".claude/commands/commit.md", "Should not override builtin")
@@ -89,8 +89,8 @@ class SlashCommandsTest {
         assertTrue("deep" in byName)
         assertFalse("nope" in byName)
         assertFalse("commit" in byName)
-        assertEquals("Review from transitcard", byName.getValue("review").description)
-        assertTrue(byName.getValue("review").template.contains("Transitcard review body"))
+        assertEquals("Review from aichat", byName.getValue("review").description)
+        assertTrue(byName.getValue("review").template.contains("Aichat review body"))
     }
 
     @Test
@@ -98,7 +98,7 @@ class SlashCommandsTest {
         val root = tempProject()
         write(
             root,
-            ".transitcard/commands/fix.md",
+            ".aichat/commands/fix.md",
             "---\ndescription: Fix bug\n---\nFix bug: \$ARGUMENTS in \$1",
         )
 
@@ -117,7 +117,7 @@ class SlashCommandsTest {
         val root = tempProject()
         write(
             root,
-            ".transitcard/commands/ship.md",
+            ".aichat/commands/ship.md",
             "---\ndescription: Ship release\n---\nShip the changes step by step",
         )
         val block = SlashCommands.collectBlock(root.absolutePath, "поехали /ship")

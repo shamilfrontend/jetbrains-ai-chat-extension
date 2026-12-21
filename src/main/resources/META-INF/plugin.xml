@@ -1,5 +1,5 @@
 <idea-plugin>
-    <id>ru.transitcard.ai.jetbrains</id>
+    <id>ru.transitcard.aichat</id>
     <name>AI Chat</name>
     <vendor>TransitCard</vendor>
 
@@ -26,7 +26,7 @@
 
         <applicationConfigurable
                 instance="ru.transitcard.ai.settings.SettingsConfigurable"
-                id="ru.transitcard.ai.settings"
+                id="ru.transitcard.aichat.settings"
                 displayName="AI Chat"
                 parentId="tools"/>
 
@@ -37,13 +37,13 @@
 
     <actions>
         <action
-                id="TransitCard.CopyAsPrompt"
+                id="AiChat.CopyAsPrompt"
                 class="ru.transitcard.ai.ui.CopyAsPromptAction"
                 text="Copy as Prompt">
             <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
         </action>
         <action
-                id="TransitCard.EditWithAi"
+                id="AiChat.EditWithAi"
                 class="ru.transitcard.ai.ui.EditWithAiAction"
                 text="Edit with AI">
             <add-to-group group-id="EditorPopupMenu" anchor="first"/>

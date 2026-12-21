@@ -1,10 +1,11 @@
 package ru.transitcard.ai.agent
 
+import ru.transitcard.ai.PluginPaths
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Подмножество gitignore для `.aiignore` и `.transitcardignore`:
+ * Подмножество gitignore для `.aiignore` и `.aichatignore`:
  * комментарии `#`, отрицание `!`, якорь `/`, каталог с `/` на конце, `*`, `**`, `?`.
  * Правила из вложенных файлов дополняют родительские и применяются после них.
  *
@@ -12,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object IgnoreRules {
     private const val CACHE_TTL_MS = 3_000L
-    private val ignoreFileNames = listOf(".aiignore", ".transitcardignore")
+    private val ignoreFileNames = listOf(".aiignore", PluginPaths.IGNORE_FILE)
     private val projectRelativeKeys = setOf("pathInProject", "relativePath")
 
     data class IgnoreRule(

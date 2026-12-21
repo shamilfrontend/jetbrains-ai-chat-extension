@@ -7,6 +7,7 @@ import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
+import ru.transitcard.ai.PluginPaths
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -233,7 +234,7 @@ class ExternalMcpManager(
     /** Файлы конфигурации в порядке приоритета (позже перекрывают раньше). */
     private fun candidateFiles(): List<File> {
         val files = mutableListOf<File>()
-        File(System.getProperty("user.home"), ".transitcard/mcp.json").let { if (it.isFile) files.add(it) }
+        File(System.getProperty("user.home"), PluginPaths.GLOBAL_MCP_CONFIG).let { if (it.isFile) files.add(it) }
         if (!projectBasePath.isNullOrBlank()) {
             if (projectConfigPath.isNotBlank()) {
                 val configured = File(projectConfigPath)

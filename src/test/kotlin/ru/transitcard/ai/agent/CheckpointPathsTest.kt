@@ -43,7 +43,7 @@ class CheckpointPathsTest {
         assertEquals(listOf(TouchedPath("src/a.ts")), CheckpointPaths.touched("create_new_file", args))
 
         val patchArgs = buildJsonObject {
-            put("input", "*** Add File: .transitcard/plans/test.md\n+plan\n*** Update File: src/b.ts\n@@\n-x\n+y")
+            put("input", "*** Add File: .aichat/plans/test.md\n+plan\n*** Update File: src/b.ts\n@@\n-x\n+y")
         }
         assertEquals(listOf(TouchedPath("src/b.ts")), CheckpointPaths.touched("apply_patch", patchArgs))
     }

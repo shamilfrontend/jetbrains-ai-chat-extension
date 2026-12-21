@@ -25,7 +25,7 @@ class WebviewAssetsTest {
         val first = WebviewAssets.authorityFor("/Users/me/projects/one")
         val second = WebviewAssets.authorityFor("/Users/me/projects/two")
         assertNotEquals(first, second)
-        assertTrue(first, Regex("""transitcard-ai-[0-9a-f]{16}""").matches(first))
+        assertTrue(first, Regex("""ai-chat-[0-9a-f]{16}""").matches(first))
         assertNotEquals(first, WebviewAssets.authorityFor(""))
     }
 

@@ -1,6 +1,7 @@
 package ru.transitcard.ai.agent
 
 import com.intellij.openapi.application.PathManager
+import ru.transitcard.ai.PluginPaths
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -27,7 +28,7 @@ class SessionStore(private val projectBasePath: String?) {
 
     private val projectDirectory: File by lazy {
         val key = sha256(projectBasePath ?: "default")
-        val root = File(PathManager.getSystemPath(), "transitcard-ai/sessions/$key")
+        val root = File(PathManager.getSystemPath(), "${PluginPaths.SESSIONS_DIR}/$key")
         root.mkdirs()
         root
     }

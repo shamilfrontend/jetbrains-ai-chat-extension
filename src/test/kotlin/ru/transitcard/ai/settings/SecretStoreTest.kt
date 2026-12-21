@@ -25,7 +25,7 @@ class SecretStoreTest {
     }
 
     private val directExecutor = Executor { it.run() }
-    private val entry = "TransitCard AI v2 (IC)"
+    private val entry = "AI Chat v2 (IC)"
 
     private fun repository(backend: SecretBackend) =
         SecretRepository(backend, directExecutor, entryName = { entry })
@@ -34,18 +34,19 @@ class SecretStoreTest {
         "TransitCard AI",
         "TransitCard AI Jira Token",
         "TransitCard AI Confluence Token",
+        "TransitCard AI v2 (IC)",
     )
 
     @Test
     fun `entry names are versioned and scoped per product`() {
         val openIde = secretEntryName("IC")
         val webStorm = secretEntryName("WS")
-        assertEquals("TransitCard AI v2 (IC)", openIde)
-        assertEquals("TransitCard AI v2 (WS)", webStorm)
+        assertEquals("AI Chat v2 (IC)", openIde)
+        assertEquals("AI Chat v2 (WS)", webStorm)
         assertNotEquals(openIde, webStorm)
         assertTrue(legacyNames.none { it == openIde || it == webStorm })
-        assertEquals("TransitCard AI v2", secretEntryName(null))
-        assertEquals("TransitCard AI v2", secretEntryName("  "))
+        assertEquals("AI Chat v2", secretEntryName(null))
+        assertEquals("AI Chat v2", secretEntryName("  "))
     }
 
     @Test
@@ -67,7 +68,7 @@ class SecretStoreTest {
     @Test
     fun `loads saved json record and caches it`() {
         val backend = FakeBackend(
-            mapOf(entry to """{"apiKey":"k","jiraToken":"j","confluenceToken":"c"}"""),
+            mapOf(entry to """{"apiKeys":{"transitcard":"k"},"jiraToken":"j","confluenceToken":"c"}"""),
         )
         val repository = repository(backend)
 
@@ -76,6 +77,17 @@ class SecretStoreTest {
         assertEquals(expected, repository.load())
         assertEquals(expected, repository.current())
         assertEquals(listOf(entry), backend.gets)
+        assertTrue(backend.sets.isEmpty())
+    }
+
+    @Test
+    fun `legacy single apiKey field is ignored`() {
+        val backend = FakeBackend(
+            mapOf(entry to """{"apiKey":"old-key","jiraToken":"j"}"""),
+        )
+        val repository = repository(backend)
+
+        assertEquals(Secrets(jiraToken = "j"), repository.load())
         assertTrue(backend.sets.isEmpty())
     }
 
@@ -133,7 +145,7 @@ class SecretStoreTest {
 
     @Test
     fun `update removes record when all secrets cleared`() {
-        val backend = FakeBackend(mapOf(entry to """{"apiKey":"k","jiraToken":"j"}"""))
+        val backend = FakeBackend(mapOf(entry to """{"apiKeys":{"transitcard":"k"},"jiraToken":"j"}"""))
         val repository = repository(backend)
         repository.load()
         backend.sets.clear()

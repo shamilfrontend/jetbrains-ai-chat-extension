@@ -1,5 +1,6 @@
 package ru.transitcard.ai.agent
 
+import ru.transitcard.ai.PluginPaths
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
@@ -17,12 +18,12 @@ data class ProjectRule(
 
 /**
  * Правила проекта по образцу Sapphire: .rules, AGENTS.md, CLAUDE.md (корень и вложенные),
- * .cursor/rules и .transitcard/rules с frontmatter alwaysApply/globs.
+ * .cursor/rules и .aichat/rules с frontmatter alwaysApply/globs.
  */
 object ProjectRules {
     const val ROOT_RULE_NAME = ".rules"
     const val CURSOR_RULES_DIR = ".cursor/rules"
-    const val TRANSITCARD_RULES_DIR = ".transitcard/rules"
+    const val AI_CHAT_RULES_DIR = PluginPaths.RULES_DIR
     const val MAX_FILE_CHARS = 8_000
     const val DEFAULT_TOTAL_CHARS = 20_000
     const val NESTED_BUDGET_CHARS = 12_000
@@ -87,8 +88,8 @@ object ProjectRules {
                 }
             }
         }
-        // .cursor/rules и .transitcard/rules в текущем каталоге.
-        listOf(".cursor", ".transitcard").forEach { marker ->
+        // .cursor/rules и .aichat/rules в текущем каталоге.
+        listOf(".cursor", PluginPaths.PROJECT_DIR).forEach { marker ->
             val rulesDir = File(File(dir, marker), "rules")
             if (rulesDir.isDirectory) {
                 walkRulesDir(root, rulesDir, relativeDir, out, onFile)
@@ -97,7 +98,7 @@ object ProjectRules {
         if (out.size >= MAX_FILES) return
         children.filter { it.isDirectory }.forEach { child ->
             val name = child.name
-            if (name in skipDirs || name == ".cursor" || name == ".transitcard" || name == ".git") return@forEach
+            if (name in skipDirs || name == ".cursor" || name == PluginPaths.PROJECT_DIR || name == ".git") return@forEach
             val nextRelative = joinRelative(relativeDir, name)
             walk(root, child, nextRelative, depth + 1, out, onFile)
         }
@@ -171,12 +172,12 @@ object ProjectRules {
         )
     }
 
-    /** Каталог, в котором лежит .cursor или .transitcard с rules. Пустая строка — корень. */
+    /** Каталог, в котором лежит .cursor или .aichat с rules. Пустая строка — корень. */
     fun globRuleScope(relativePath: String): String? {
         val parts = relativePath.replace('\\', '/').split('/').filter { it.isNotEmpty() }
         for (i in 0 until parts.size - 2) {
             val marker = "${parts[i]}/${parts[i + 1]}"
-            if (marker == ".cursor/rules" || marker == ".transitcard/rules") {
+            if (marker == ".cursor/rules" || marker == PluginPaths.RULES_DIR) {
                 return parts.subList(0, i).joinToString("/")
             }
         }

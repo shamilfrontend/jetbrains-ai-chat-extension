@@ -38,7 +38,7 @@ class PlanToolsTest {
     }
 
     @Test
-    fun `create_plan writes file under transitcard plans and returns state`() {
+    fun `create_plan writes file under aichat plans and returns state`() {
         val project = tempProject()
         val args = buildJsonObject {
             put("name", "Migrate API")
@@ -53,7 +53,7 @@ class PlanToolsTest {
         assertFalse(execution.result.isError)
         val plan = execution.plan
         assertNotNull(plan)
-        assertTrue(plan!!.planPath.startsWith(".transitcard/plans/"))
+        assertTrue(plan!!.planPath.startsWith(".aichat/plans/"))
         assertTrue(File(project, plan.planPath).isFile)
         assertTrue(File(project, plan.planPath).readText().contains("Do A"))
         assertEquals("1 из 2 · Do A", plan.progressLabel)
