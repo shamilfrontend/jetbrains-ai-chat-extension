@@ -47,7 +47,7 @@ class CopyAsPromptAction : AnAction() {
     }
 
     companion object {
-        const val NOTIFICATION_GROUP = "TransitCard AI"
+        const val NOTIFICATION_GROUP = "AI Chat"
         const val MAX_TOTAL_CHARS = 200_000
         const val MAX_FILE_CHARS = 40_000
         const val MAX_FILE_BYTES = 1_000_000L

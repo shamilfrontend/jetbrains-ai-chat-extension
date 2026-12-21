@@ -273,7 +273,7 @@ class EditWithAiAction : AnAction() {
     }
 
     companion object {
-        private const val NOTIFICATION_GROUP = "TransitCard AI"
+        private const val NOTIFICATION_GROUP = "AI Chat"
         private const val GENERATION_TIMEOUT_MS = 180_000L
         private const val CANCEL_POLL_MS = 150L
     }

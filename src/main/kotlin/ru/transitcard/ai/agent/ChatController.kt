@@ -3927,7 +3927,7 @@ class ChatController(
         const val AUTO_ROUTER_TIMEOUT_MS = 8_000L
         const val TOOL_ROUTER_TIMEOUT_MS = 5_000L
         const val TOOL_ROUTER_MAX_TOKENS = 200
-        const val NOTIFICATION_GROUP = "TransitCard AI"
+        const val NOTIFICATION_GROUP = "AI Chat"
         const val MAX_ATTACHMENTS = 12
         const val MAX_IMAGES = 8
         const val MAX_IMAGE_DATA_URL_CHARS = 14_000_000

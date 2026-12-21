@@ -17,7 +17,7 @@
 
     <extensions defaultExtensionNs="com.intellij">
         <toolWindow
-                id="TransitCard AI"
+                id="AI Chat"
                 anchor="right"
                 secondary="false"
                 factoryClass="ru.transitcard.ai.ui.ChatToolWindowFactory"
@@ -32,7 +32,7 @@
 
         <applicationService serviceImplementation="ru.transitcard.ai.settings.SettingsState"/>
         <projectService serviceImplementation="ru.transitcard.ai.agent.PluginProjectScope"/>
-        <notificationGroup id="TransitCard AI" displayType="BALLOON"/>
+        <notificationGroup id="AI Chat" displayType="BALLOON"/>
     </extensions>
 
     <actions>
