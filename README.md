@@ -1,0 +1,1 @@
+# jetbrains-ai-chat-extension
